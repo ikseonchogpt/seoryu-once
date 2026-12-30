@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI에 넣기 전 개인정보 가리기와 되돌리기 - 서류한번에</title>
+<meta name="description" content="전화번호, 이메일, 지정한 이름을 브라우저 안에서 바꿔 AI에 넣고, 답변에서 다시 되돌립니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">서류한번에</a><a href="batch.html">일괄 생성</a><a href="minutes.html">회의록 채우기</a><a href="mask.html">개인정보 가리기</a></nav>
+<h1>AI에 넣기 전 개인정보 가리기</h1>
+<p class="muted">글은 이 브라우저 안에서만 처리되고, 바꾼 목록은 창을 닫으면 사라집니다.</p>
+<p class="card">자동으로 찾는 것은 이메일, 전화번호, 주민등록번호·카드·사업자등록번호 모양의 숫자뿐입니다. <strong>이름, 회사명, 주소, 계좌번호는 직접 적어야 가려집니다.</strong> 빠짐없이 가려진다고 보장하지 않으니 복사하기 전에 눈으로 확인하세요.</p>
+<h2>1. 원문</h2>
+<textarea id="source"></textarea>
+<h2>2. 추가로 가릴 말 (한 줄에 하나)</h2>
+<textarea id="words" style="height:80px" placeholder="홍길동&#10;가나상사"></textarea>
+<p><button type="button" class="primary" id="mask">가리기</button> <button type="button" id="copy">결과 복사</button></p>
+<textarea id="masked" readonly></textarea>
+<p class="muted" id="summary"></p>
+<h2>3. AI 답변을 원래대로</h2>
+<textarea id="reply" placeholder="AI가 준 답을 붙여넣으세요"></textarea>
+<p><button type="button" id="restore">되돌리기</button></p>
+<textarea id="restored" readonly></textarea>
+<div id="status" role="status"></div>
+<footer><a href="privacy.html">개인정보·이용 안내</a></footer>
+<script src="mask.js"></script>
+</body>
+</html>

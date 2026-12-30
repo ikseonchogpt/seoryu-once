@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>명단으로 문서 일괄 생성 (Word·한글) - 서류한번에</title>
+<meta name="description" content="엑셀 명단과 docx·hwpx 양식으로 수료증, 확인서, 견적서를 사람별 파일로 한 번에 만듭니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">서류한번에</a><a href="batch.html">일괄 생성</a><a href="minutes.html">회의록 채우기</a><a href="mask.html">개인정보 가리기</a></nav>
+<h1>명단으로 문서 일괄 생성</h1>
+<p class="muted">양식과 명단은 이 브라우저 안에서만 처리됩니다.</p>
+<h2>1. 양식 (.docx 또는 .hwpx)</h2>
+<p>바꿀 자리에 <code>{{이름}}</code>처럼 적어 두세요. 올리지 않으면 예시 수료증 양식을 씁니다. 한글(.hwpx) 지원은 시험 중입니다. 결과를 꼭 열어 확인하세요.</p>
+<p><input type="file" id="tpl" accept=".docx,.hwpx"> <button type="button" id="dlSample">예시 양식 내려받기</button> <button type="button" id="resetTpl">예시 양식으로 되돌리기</button></p>
+<p class="muted" id="tplInfo"></p>
+<h2>2. 명단</h2>
+<p>첫 줄은 항목 이름입니다. 엑셀(.xlsx, 첫 번째 시트)이나 CSV 파일을 고르거나, 셀을 복사해 붙여넣으세요.</p>
+<p><input type="file" id="data" accept=".xlsx,.csv,.tsv,.txt"></p>
+<textarea id="list" spellcheck="false" wrap="off"></textarea>
+<p><button type="button" id="preview">명단 미리 보기</button></p>
+<div class="scroll" id="table"></div>
+<h2>3. 파일 이름</h2>
+<input type="text" id="pattern" value="{{번호}}_{{이름}}_수료증">
+<p style="margin-top:20px"><button type="button" class="primary" id="make">ZIP 만들기</button></p>
+<div id="status" role="status"></div>
+<p id="again"></p>
+<footer><a href="privacy.html">개인정보·이용 안내</a></footer>
+<script src="core.js"></script>
+<script src="batch.js"></script>
+</body>
+</html>
